@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Question for You</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pacifico&display=swap');
+
+    :root {
+      --coral: #ff6f61;
+      --rose: #f04f70;
+      --ink: #352436;
+      --cream: #fff9f0;
+      --peach: #ffd9c6;
+      --lilac: #ded7ff;
+      --mint: #cceee0;
+      --sky: #cdeaf3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      z-index: -1;
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      border-radius: 50%;
+      opacity: .72;
+      filter: blur(2px);
+    }
+
+    body::before { top: -20vw; left: -13vw; background: var(--peach); }
+    body::after { right: -16vw; bottom: -21vw; background: var(--lilac); }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 42px 18px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .sparkle { position: absolute; color: var(--coral); font-size: 22px; animation: twinkle 2.6s ease-in-out infinite; }
+    .sparkle.one { top: 13%; left: 17%; }
+    .sparkle.two { top: 23%; right: 19%; animation-delay: .8s; color: #e2a31b; }
+    .sparkle.three { bottom: 17%; left: 22%; animation-delay: 1.4s; color: #6ba89c; }
+
+    .card {
+      width: min(100%, 590px);
+      text-align: center;
+      padding: clamp(34px, 7vw, 64px) clamp(22px, 7vw, 68px) 42px;
+      border: 1px solid rgba(53, 36, 54, .08);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 24px 70px rgba(100, 58, 69, .14);
+      backdrop-filter: blur(12px);
+      animation: rise .8s ease both;
+    }
+
+    .eyebrow { margin: 0 0 18px; color: var(--coral); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Pacifico, cursive; font-size: clamp(2.3rem, 8vw, 4.4rem); font-weight: 400; line-height: 1.12; color: var(--rose); }
+    .question { max-width: 420px; margin: 24px auto 10px; font-size: clamp(1.05rem, 2.8vw, 1.28rem); line-height: 1.6; }
+    .subtext { margin: 0 auto 34px; color: #806978; font-size: .91rem; }
+
+    .buttons { min-height: 58px; display: flex; justify-content: center; align-items: center; gap: 14px; position: relative; }
+    button { border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer; font: inherit; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    button:focus-visible { outline: 3px solid #352436; outline-offset: 4px; }
+    .yes { color: white; background: var(--rose); box-shadow: 0 8px 18px rgba(240, 79, 112, .25); }
+    .yes:hover { transform: translateY(-3px) rotate(-2deg); box-shadow: 0 12px 24px rgba(240, 79, 112, .3); }
+    .no { color: var(--ink); background: #f0e9e7; position: relative; }
+    .no:hover { background: #e9ddda; }
+    .no.fleeing { position: fixed; z-index: 5; transition: left .2s ease, top .2s ease; }
+
+    .success { display: none; margin-top: 26px; animation: pop .55s ease both; }
+    .success.visible { display: block; }
+    .success h2 { margin: 0 0 8px; font-family: Pacifico, cursive; color: var(--rose); font-size: 2rem; font-weight: 400; }
+    .success p { margin: 0; color: #806978; }
+
+    .sticker { position: fixed; z-index: 4; pointer-events: none; font-size: clamp(2.1rem, 7vw, 4rem); animation: float 3.2s ease-in-out infinite; }
+    .sticker.kiss-left { left: 8%; bottom: 15%; transform: rotate(-16deg); }
+    .sticker.kiss-right { right: 8%; top: 14%; transform: rotate(14deg); animation-delay: .7s; }
+    .balloon { bottom: -100px; font-size: clamp(2.5rem, 8vw, 4.8rem); animation: balloon-rise 5s ease-in forwards; }
+    .balloon.a { left: 13%; animation-delay: .05s; }
+    .balloon.b { left: 29%; animation-delay: .8s; }
+    .balloon.c { right: 26%; animation-delay: .45s; }
+    .balloon.d { right: 10%; animation-delay: 1.15s; }
+    .heart-rain { position: fixed; z-index: 3; top: -40px; pointer-events: none; color: var(--rose); animation: fall 4s linear forwards; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+    @keyframes twinkle { 50% { transform: scale(1.35) rotate(15deg); opacity: .5; } }
+    @keyframes float { 50% { margin-top: -16px; } }
+    @keyframes balloon-rise { to { bottom: 110vh; transform: translateY(0) rotate(12deg); } }
+    @keyframes fall { to { top: 110vh; transform: rotate(360deg); opacity: 0; } }
+
+    @media (max-width: 560px) {
+      .page { padding: 28px 14px; }
+      .card { border-radius: 22px; }
+      .sparkle.one { left: 8%; }
+      .sparkle.two { right: 8%; }
+      .sticker.kiss-left { left: 3%; bottom: 8%; }
+      .sticker.kiss-right { right: 3%; top: 8%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="sparkle one">✦</span>
+    <span class="sparkle two">✦</span>
+    <span class="sparkle three">✦</span>
+
+    <section class="card" aria-live="polite">
+      <p class="eyebrow">A tiny question</p>
+      <h1>Will you be mine?</h1>
+      <p class="question">Life feels a little brighter whenever you're around. So, what do you say?</p>
+      <p class="subtext">Choose carefully... my heart is watching.</p>
+      <div class="buttons">
+        <button class="yes" type="button">Yes, absolutely!</button>
+        <button class="no" type="button">No</button>
+      </div>
+      <div class="success" role="status">
+        <h2>Best answer ever!</h2>
+        <p>You've just made my whole world sparkle. 💕</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const yesButton = document.querySelector('.yes');
+    const noButton = document.querySelector('.no');
+    const successMessage = document.querySelector('.success');
+    const card = document.querySelector('.card');
+    let noMoves = 0;
+
+    function moveNoButton() {
+      const padding = 18;
+      const maxX = Math.max(padding, window.innerWidth - noButton.offsetWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - noButton.offsetHeight - padding);
+      noButton.classList.add('fleeing');
+      noButton.style.left = `${padding + Math.random() * (maxX - padding)}px`;
+      noButton.style.top = `${padding + Math.random() * (maxY - padding)}px`;
+      noMoves += 1;
+      noButton.textContent = noMoves > 2 ? 'Try again' : 'No';
+    }
+
+    noButton.addEventListener('pointerenter', moveNoButton);
+    noButton.addEventListener('touchstart', moveNoButton, { passive: true });
+
+    yesButton.addEventListener('click', () => {
+      successMessage.classList.add('visible');
+      card.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.025)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+      document.querySelectorAll('.sticker, .balloon, .heart-rain').forEach((sticker) => sticker.remove());
+      ['💋', '💋'].forEach((emoji, index) => {
+        const sticker = document.createElement('span');
+        sticker.className = `sticker kiss-${index ? 'right' : 'left'}`;
+        sticker.textContent = emoji;
+        document.body.appendChild(sticker);
+      });
+      ['🎈', '🎈', '🎈', '🎈'].forEach((emoji, index) => {
+        const balloon = document.createElement('span');
+        balloon.className = `sticker balloon ${'abcd'[index]}`;
+        balloon.textContent = emoji;
+        document.body.appendChild(balloon);
+      });
+      for (let index = 0; index < 18; index += 1) {
+        const heart = document.createElement('span');
+        heart.className = 'heart-rain';
+        heart.textContent = index % 2 ? '♥' : '♡';
+        heart.style.left = `${Math.random() * 100}vw`;
+        heart.style.animationDelay = `${Math.random() * 1.8}s`;
+        heart.style.fontSize = `${14 + Math.random() * 18}px`;
+        document.body.appendChild(heart);
+      }
+    });
+  </script>
+</body>
+</html>
+<div class="developer-credit">
+    Developed by <strong>Shezy Hacker</strong> ❤️
+</div>
